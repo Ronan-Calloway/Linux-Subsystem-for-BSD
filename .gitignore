@@ -1,0 +1,10 @@
+bin/
+dist/
+*.log
+*.sock
+*.pid
+*.qcow2
+*.iso
+.DS_Store
+REPORT.md
+ROADMAP.md

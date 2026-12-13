@@ -1,0 +1,23 @@
+#!/bin/sh
+
+# PROVIDE: bsd_guest_agent
+# REQUIRE: NETWORKING sshd
+# KEYWORD: shutdown
+
+. /etc/rc.subr
+
+name="bsd_guest_agent"
+rcvar="bsd_guest_agent_enable"
+
+load_rc_config $name
+: ${bsd_guest_agent_enable:="NO"}
+: ${bsd_guest_agent_interval:="1s"}
+: ${bsd_guest_agent_socket:="/var/run/bsd-guest-agent.sock"}
+: ${bsd_guest_agent_ignore_ports:="22,47391"}
+
+pidfile="/var/run/${name}.pid"
+procname="/usr/local/bin/bsd-guest-agent"
+command="/usr/sbin/daemon"
+command_args="-f -p ${pidfile} -t ${name} ${procname} --interval ${bsd_guest_agent_interval} --socket ${bsd_guest_agent_socket} --ignore-ports ${bsd_guest_agent_ignore_ports}"
+
+run_rc_command "$1"
